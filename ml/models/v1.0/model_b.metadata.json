@@ -1,0 +1,301 @@
+{
+  "model": "model_b",
+  "model_version": "model_b-1.0.0",
+  "algorithm": "LightGBM Quantile Regression",
+  "dataset_version": "optifreight-synthetic-v1.0",
+  "feature_schema_version": "1.0",
+  "trained_at_utc": "2026-11-25T06:11:29.307347+00:00",
+  "seed": 42,
+  "dataset_source_type": "simulated",
+  "evaluation_scope": "Simulated labels are simulation proxies, not observed outcomes; metrics do not establish real-world freight accuracy.",
+  "split_manifest_sha256": "9dfa89fbb1b9c86a2bfff7f8f3007c0c1e8d79bb759aa4d25257cf674bd0fb61",
+  "input_sha256": "eca3741e9b3dbef47d7778ac0ab892d5bdb9a9c3fe440bde4b48a40949ec1b4a",
+  "label_definition_sha256": "56e0a6e277370db1ef89b458920df7ba1e69220adf6b45119053787f4cc71eb0",
+  "target_definitions": {
+    "delay_minutes": {
+      "unit": "minutes",
+      "definition_file": "label_definition"
+    },
+    "incremental_cost_inr": {
+      "unit": "INR",
+      "definition_file": "label_definition"
+    }
+  },
+  "source_datasets": [
+    "optifreight_synthetic_v1"
+  ],
+  "split_sha256": {
+    "train": "5b934ef6f772cadd90130437e6d1c1fb0723065f7e0ea116ad23025b23037896",
+    "validation": "ec5213032c05717b1fe399818d641437fea804d54a0569e312dac07bb542a008",
+    "test": "1fb6522da2b1e04a46295785c0f59c9de767a4b594e43193d0db3ff33cc9d3b7"
+  },
+  "group_column": "trip_id",
+  "split_method": "chronological trip-group split with strictly non-overlapping timestamp ranges",
+  "timestamp_column": "observed_at",
+  "timezone_source_column": "timestamp_source_timezone",
+  "timestamp_normalization": "ISO-8601 timestamps normalized to UTC; source timezone metadata retained.",
+  "timestamp_source_counts": {
+    "Asia/Kolkata": 100000
+  },
+  "leakage_audit": {
+    "trip_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 2000
+    },
+    "vehicle_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 2000
+    },
+    "driver_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 2000
+    },
+    "cargo_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 20000
+    },
+    "route_corridor_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 2000
+    },
+    "source_record_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 20000
+    }
+  },
+  "allowed_entity_overlap_columns": [],
+  "validation_metrics_adequacy": {
+    "validation_rows": 20000,
+    "minimum_rows_for_reportable_metrics": 100,
+    "sufficient_for_reporting": true
+  },
+  "targets": {
+    "delay_minutes": {
+      "features": [
+        "cargo_weight_kg",
+        "available_payload_kg",
+        "payload_utilization",
+        "extra_distance_km",
+        "extra_active_minutes",
+        "pickup_offset_km",
+        "drop_offset_km",
+        "original_route_distance_km",
+        "pickup_window_slack_minutes"
+      ],
+      "train_rows": 60000,
+      "validation_rows": 20000,
+      "quantiles": {
+        "p10": {
+          "artifact": "model_b_delay_minutes_p10.txt",
+          "artifact_sha256": "a81197baca69285e765457bafe1b58455e0eff75f68581aad75b026e028c5d1e",
+          "validation_pinball_loss": 3.285094975566848,
+          "best_iteration": 41
+        },
+        "p50": {
+          "artifact": "model_b_delay_minutes_p50.txt",
+          "artifact_sha256": "514dc0f06e6fc00ee0e0c880457ca09ec58e0575ae91d0b16e63a8cf40a665a1",
+          "validation_pinball_loss": 9.262256977455026,
+          "best_iteration": 35
+        },
+        "p90": {
+          "artifact": "model_b_delay_minutes_p90.txt",
+          "artifact_sha256": "b53670dac03976afd7198a72d1ec944a686df02ccc021bf7170922c17cf863e1",
+          "validation_pinball_loss": 4.664692630236932,
+          "best_iteration": 19
+        }
+      }
+    },
+    "incremental_cost_inr": {
+      "features": [
+        "cargo_weight_kg",
+        "available_payload_kg",
+        "payload_utilization",
+        "extra_distance_km",
+        "extra_active_minutes",
+        "pickup_offset_km",
+        "drop_offset_km",
+        "original_route_distance_km",
+        "pickup_window_slack_minutes"
+      ],
+      "train_rows": 60000,
+      "validation_rows": 20000,
+      "quantiles": {
+        "p10": {
+          "artifact": "model_b_incremental_cost_inr_p10.txt",
+          "artifact_sha256": "9779f217a2d6f7965b65ef93c0d7b1923229e74f90e1fd33f6d39a220e4094a5",
+          "validation_pinball_loss": 80.57981850925918,
+          "best_iteration": 30
+        },
+        "p50": {
+          "artifact": "model_b_incremental_cost_inr_p50.txt",
+          "artifact_sha256": "31846cb4725549eb847e0b11655d812a2aa3aeb75e2bbf9be380b25c976e8aad",
+          "validation_pinball_loss": 217.95478620901423,
+          "best_iteration": 32
+        },
+        "p90": {
+          "artifact": "model_b_incremental_cost_inr_p90.txt",
+          "artifact_sha256": "0f27add1dc8fd3141ba493782ded4edfbca191d5b50b4b5f8caa31f5b5f500fc",
+          "validation_pinball_loss": 79.88072403456626,
+          "best_iteration": 32
+        }
+      }
+    }
+  },
+  "test_evaluation": {
+    "test_rows": 20000,
+    "adequacy": {
+      "minimum_rows_for_reportable_test_metrics": 100,
+      "sufficient_for_reporting": true
+    },
+    "test_split_sha256": "1fb6522da2b1e04a46295785c0f59c9de767a4b594e43193d0db3ff33cc9d3b7",
+    "targets": {
+      "delay_minutes": {
+        "model": {
+          "p50_regression": {
+            "mae": 18.76025836408148,
+            "rmse": 23.802490414787055,
+            "r2": 0.023361915317057336
+          },
+          "pinball_loss": {
+            "p10": 3.280995580569914,
+            "p50": 9.38012918204074,
+            "p90": 4.727290837344256
+          },
+          "quantile_coverage": {
+            "p10": 0.10925,
+            "p50": 0.49825,
+            "p90": 0.89745
+          },
+          "quantile_crossing": {
+            "p10_greater_than_p50": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "p50_greater_than_p90": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "any": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "baselines": {
+          "training_empirical_quantiles": {
+            "p50_regression": {
+              "mae": 19.164486371,
+              "rmse": 24.200327316815265,
+              "r2": -0.009558147351420576
+            },
+            "pinball_loss": {
+              "p10": 3.3589655493999997,
+              "p50": 9.5822431855,
+              "p90": 4.783914296199999
+            },
+            "quantile_coverage": {
+              "p10": 0.10355,
+              "p50": 0.50195,
+              "p90": 0.8991
+            },
+            "quantile_crossing": {
+              "p10_greater_than_p50": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "p50_greater_than_p90": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "any": {
+                "count": 0,
+                "rate": 0.0
+              }
+            }
+          }
+        }
+      },
+      "incremental_cost_inr": {
+        "model": {
+          "p50_regression": {
+            "mae": 431.0034329450205,
+            "rmse": 501.97078589394135,
+            "r2": 0.10776042240487405
+          },
+          "pinball_loss": {
+            "p10": 80.06571908815056,
+            "p50": 215.50171647251025,
+            "p90": 79.75190870443797
+          },
+          "quantile_coverage": {
+            "p10": 0.1044,
+            "p50": 0.50315,
+            "p90": 0.89755
+          },
+          "quantile_crossing": {
+            "p10_greater_than_p50": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "p50_greater_than_p90": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "any": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "baselines": {
+          "training_empirical_quantiles": {
+            "p50_regression": {
+              "mae": 449.1973393325,
+              "rmse": 531.4790528350262,
+              "r2": -0.00022315323109856067
+            },
+            "pinball_loss": {
+              "p10": 87.2847160789,
+              "p50": 224.59866966625,
+              "p90": 87.55391986704998
+            },
+            "quantile_coverage": {
+              "p10": 0.1009,
+              "p50": 0.50515,
+              "p90": 0.90125
+            },
+            "quantile_crossing": {
+              "p10_greater_than_p50": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "p50_greater_than_p90": {
+                "count": 0,
+                "rate": 0.0
+              },
+              "any": {
+                "count": 0,
+                "rate": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "test_used_for_training_or_tuning": false,
+    "report_artifact": "ml/reports/model_b_evaluation.json",
+    "report_sha256": "bc7ade3afa39c6f8dee19deabfbf6c790f531b04831465c10d36669f898856de"
+  }
+}
